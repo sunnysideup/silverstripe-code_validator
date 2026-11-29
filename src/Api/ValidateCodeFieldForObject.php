@@ -21,7 +21,7 @@ class ValidateCodeFieldForObject
     /**
      * @var Array
      */
-    private static $replacements = array(
+    private static $replacements = [
         '/&amp;/u' => '-and-',
         '/&/u' => '-and-',
         '/\s/u' => '-', // remove whitespace
@@ -29,7 +29,7 @@ class ValidateCodeFieldForObject
         '/[\-]{2,}/u' => '-', // remove duplicate dashes
         '/[\_]{2,}/u' => '_', // remove duplicate underscores
         '/^[\.\-_]/u' => '', // Remove all leading dots, dashes or underscores
-    );
+    ];
 
     /**
      * makes sure that code is unique and gets rid of special characters
@@ -52,7 +52,7 @@ class ValidateCodeFieldForObject
         $isObject = true;
         if (! is_object($obj)) {
             $str = $obj;
-            $obj = new DataObject();
+            $obj = DataObject::create();
             $obj->$field = strval($str);
             $isObject = false;
         }
