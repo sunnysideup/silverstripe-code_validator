@@ -1,17 +1,15 @@
 <?php
 
 use SilverStripe\Dev\SapphireTest;
+use Sunnysideup\CodeValidator\Api\ValidateCodeFieldForObject;
 
 class CodeValidatorTest extends SapphireTest
 {
     protected $usesDatabase = false;
 
-    protected $requiredExtensions = array();
-
-    public function TestDevBuild()
+    public function testCheckCodeCleansString()
     {
-        $exitStatus = shell_exec('php framework/cli-script.php dev/build flush=all  > dev/null; echo $?');
-        $exitStatus = intval(trim($exitStatus));
-        $this->assertEquals(0, $exitStatus);
+        $api = new ValidateCodeFieldForObject();
+        $this->assertEquals('a-and-b-c', $api->checkCode('Code', 'a & b c'));
     }
 }
