@@ -8,13 +8,24 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/code_validator/d/monthly)](https://packagist.org/packages/sunnysideup/code_validator)
 
 
-## Documentation
+## TL;DR
+
+see code.
+
+```php
 
 
+class MyObject extends DataObject 
+{
+    protected function onBeforeWrite() 
+    {
+        parent::onBeforeWrite();
+        $obj = new ValidateCodeFieldForObject();
+        $obj->CodeField = $obj->checkCode("CodeField", $this);
+    }
+}
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/code_validator/classes.xhtml)
+```
 
 
 ## Requirements
